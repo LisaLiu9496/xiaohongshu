@@ -1,0 +1,244 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隐私与使用说明</title><style>
+  :root{
+    --ink:#4A3570;
+    --purple:#8B5FBF;
+    --violet:#B79CD9;
+    --lav:#EAE3F6;
+    --soft:#F4EFFA;
+    --bg:#FBF8FF;
+    --line:#DCD2F0;
+    --muted:#8A7CA8;
+    --coral:#F28C6B;
+    --pink:#E86A9A;
+    --teal:#5CB8A6;
+    --yellow:#F2C14E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--bg);color:var(--ink);}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    background:#FBF8FF;
+  }
+  /* 水彩晕染背景层 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(190px 150px at 10% 6%, rgba(183,156,217,.30), transparent 70%),
+      radial-gradient(210px 170px at 90% 16%, rgba(232,106,154,.14), transparent 70%),
+      radial-gradient(230px 190px at 88% 86%, rgba(139,95,191,.18), transparent 70%),
+      radial-gradient(190px 160px at 8% 82%, rgba(92,184,166,.12), transparent 70%),
+      linear-gradient(180deg,#F1EBF9 0%,#FBF8FF 45%);
+  }
+  /* 星芒点缀层 */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(2.5px 2.5px at 18% 14%, rgba(255,255,255,.95), transparent),
+      radial-gradient(2px 2px at 76% 9%, rgba(255,255,255,.85), transparent),
+      radial-gradient(2px 2px at 58% 38%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2.5px 2.5px at 28% 58%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2px 2px at 86% 52%, rgba(255,255,255,.8), transparent),
+      radial-gradient(2px 2px at 14% 86%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2.5px 2.5px at 72% 90%, rgba(255,255,255,.8), transparent);
+  }
+  .app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px 48px;}
+  .hidden{display:none !important;}
+
+  /* ===== 封面 ===== */
+  .cover{
+    padding-top:24px;text-align:center;
+    margin:0 -20px;padding-left:20px;padding-right:20px;
+  }
+  .cover-img{
+    width:100%;max-width:360px;border-radius:22px;display:block;margin:0 auto;
+    box-shadow:0 8px 24px rgba(139,95,191,.16);
+  }
+  .pill-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:48px;padding:0 30px;border:none;border-radius:24px;
+    background:var(--purple);color:#fff;font-size:16px;font-weight:700;
+    cursor:pointer;margin:22px 0 0;box-shadow:0 6px 16px rgba(139,95,191,.3);
+  }
+  .pill-btn:active{transform:scale(.97);}
+
+  /* 三个信息小框 */
+  .meta-row{
+    display:flex;gap:10px;justify-content:center;margin:20px 0 0;
+  }
+  .meta-card{
+    flex:1;max-width:120px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:14px 8px;
+  }
+  .meta-card .num{font-size:19px;font-weight:900;color:var(--ink);}
+  .meta-card .label{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  .meta{margin:20px 0 0;font-size:12.5px;color:var(--muted);}
+  .disclaimer{
+    margin:16px 4px 0;padding:14px 16px;background:var(--soft);border-radius:14px;
+    font-size:12px;color:var(--muted);text-align:left;line-height:1.7;
+  }
+
+  /* ===== 确认页 ===== */
+  .confirm{padding-top:40px;}
+  .confirm h2{font-size:22px;font-weight:900;text-align:center;margin-bottom:18px;}
+  .confirm-card{
+    background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:22px 20px;
+  }
+  .confirm-card p{font-size:14.5px;color:var(--purple);margin-bottom:14px;}
+  .confirm-card .disclaimer-plain{font-size:12.5px;color:var(--muted);line-height:1.8;}
+  .btn-row{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  .ghost-btn{
+    height:46px;border-radius:23px;border:1px solid var(--line);background:#fff;
+    color:var(--purple);font-size:15px;font-weight:600;cursor:pointer;
+  }
+
+  /* ===== 答题页 ===== */
+  .quiz-top{
+    position:sticky;top:0;background:rgba(251,248,255,.86);backdrop-filter:blur(6px);z-index:10;padding:18px 0 12px;
+  }
+  .quiz-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px;}
+  .progress{height:8px;background:var(--lav);border-radius:8px;overflow:hidden;}
+  .progress-bar{height:100%;background:var(--purple);border-radius:8px;transition:width .3s ease;}
+  .quiz-title{font-size:21px;font-weight:900;color:var(--ink);margin:20px 2px 8px;line-height:1.45;}
+  .quiz-tip{font-size:13px;color:var(--muted);margin:0 2px;}
+  .option-list{display:flex;flex-direction:column;gap:14px;margin-top:22px;}
+  .option{
+    position:relative;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;
+    padding:16px 16px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;gap:14px;transition:all .18s ease;
+    box-shadow:0 2px 8px rgba(139,95,191,.08);
+  }
+  .option .badge{
+    flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--muted);
+  }
+  .option .txt{flex:1;}
+  .option.like{background:var(--soft);border-color:var(--purple);}
+  .option.like .badge{background:var(--purple);color:#fff;}
+  .option.dislike{background:var(--soft);border-color:var(--violet);}
+  .option.dislike .badge{background:var(--violet);color:#fff;}
+  .option .mark{flex:none;font-size:12px;font-weight:700;color:var(--purple);white-space:nowrap;}
+  .option.dislike .mark{color:#7A7290;}
+  .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;}
+  .back-btn{
+    border:none;background:none;color:var(--purple);font-size:14px;cursor:pointer;padding:10px 4px;
+  }
+  .next-hint{font-size:12px;color:var(--muted);}
+
+  /* ===== 结果页 ===== */
+  .result{padding-top:28px;}
+  .result-hero{text-align:center;margin-bottom:8px;}
+  .result-hero .emo{font-size:52px;line-height:1.2;}
+  .result-hero h2{font-size:24px;font-weight:900;margin-top:6px;}
+  .result-hero .role{font-size:14px;color:var(--purple);margin-top:6px;}
+  .score-strip{
+    display:flex;justify-content:center;gap:12px;margin:18px 0 4px;flex-wrap:wrap;
+  }
+  .score-cell{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:72px;}
+  .score-cell .k{font-size:12px;color:var(--muted);}
+  .score-cell .v{font-size:18px;font-weight:800;color:var(--ink);}
+  .card{
+    background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:18px;
+    backdrop-filter:blur(4px);
+  }
+  .card h3{font-size:16px;font-weight:800;margin-bottom:12px;color:var(--ink);}
+  .portrait{font-size:14.5px;color:var(--purple);line-height:1.8;}
+  .share-line{
+    margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:12px;
+    font-size:13.5px;color:var(--purple);font-weight:600;
+  }
+  .radar-wrap{display:flex;justify-content:center;margin-top:6px;}
+  .bar-row{margin-top:14px;}
+  .bar-row:first-child{margin-top:0;}
+  .bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .bar-label .name{font-weight:600;color:var(--purple);}
+  .bar-track{height:10px;background:var(--soft);border-radius:10px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:10px;background:var(--purple);}
+  .judge{font-size:14.5px;color:var(--purple);line-height:1.8;}
+  .dim-block{padding:14px 0;border-top:1px dashed var(--line);}
+  .dim-block:first-of-type{border-top:none;}
+  .dim-block .dim-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+  .dim-block .dim-line{font-size:13.5px;color:var(--purple);line-height:1.7;margin-top:4px;}
+  .dim-block .dim-line b{color:var(--ink);}
+  .again-btn{
+    width:100%;height:48px;border:none;border-radius:24px;background:var(--ink);
+    color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:24px;
+  }
+  .result-disclaimer{margin-top:20px;font-size:12px;color:var(--muted);line-height:1.7;padding:0 4px;font-weight:400;}
+  .meta,.quiz-tip,.quiz-meta,.next-hint,.disclaimer,.score-cell .k,.dim-block .dim-line{font-weight:400;}
+
+  /* ===== 结果页动物图（首页同款） ===== */
+  .result-hero .hero-img{
+    width:190px;height:auto;border-radius:26px;display:block;margin:0 auto 4px;
+    box-shadow:0 10px 26px rgba(139,95,191,.22);
+  }
+  .result-hero .hero-img.mixed{width:150px;height:auto;display:flex;margin:0 auto 4px;border-radius:20px;}
+  .result-hero .hero-pair{display:flex;justify-content:center;gap:8px;margin:0 auto 4px;}
+  .result-hero .hero-pair .hero-img{margin:0;}
+
+  /* ===== 转发图文卡 ===== */
+  .share-card h3{display:flex;align-items:center;gap:6px;}
+  .share-poster{
+    border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#F1EBF9 0%,#FBF8FF 60%,#F6EEFA 100%);
+    border:1px solid var(--line);
+    display:flex;gap:0;box-shadow:0 6px 18px rgba(139,95,191,.12);
+  }
+  .poster-img{
+    flex:none;width:132px;height:auto;object-fit:cover;display:block;
+    border-right:1px solid var(--line);
+  }
+  .poster-body{padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0;}
+  .poster-tag{
+    font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;
+    display:flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .poster-tag::before{content:"";width:12px;height:1px;background:var(--violet);}
+  .poster-tag::after{content:"";width:12px;height:1px;background:var(--violet);}
+  .poster-type{font-size:18px;font-weight:900;color:var(--ink);line-height:1.35;}
+  .poster-role{
+    display:inline-block;margin-top:7px;padding:4px 12px;border-radius:999px;
+    background:var(--purple);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:1px;
+    width:fit-content;max-width:100%;
+  }
+  .poster-quote{
+    margin-top:9px;font-size:12px;color:var(--purple);line-height:1.7;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .poster-foot{margin-top:9px;font-size:9.5px;color:var(--muted);letter-spacing:1.5px;opacity:.8;}
+  .share-actions{display:flex;gap:8px;margin-top:14px;}
+  .share-btn{
+    flex:1;height:42px;border:1px solid var(--line);border-radius:21px;background:#fff;
+    color:var(--purple);font-size:13px;font-weight:700;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .share-btn.primary{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 5px 14px rgba(139,95,191,.28);}
+  .share-btn:active{transform:scale(.97);}
+  .share-channels{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;
+    font-size:11.5px;color:var(--muted);
+  }
+  .share-channels .ch{
+    border:1px solid var(--line);background:var(--soft);color:var(--purple);
+    font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 12px;cursor:pointer;
+  }
+  .share-channels .ch:active{transform:scale(.95);}
+  .share-tip{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.7;}
+
+
+.poster-img{object-fit:contain;background:#F8F3FC;}
+.result-hero .hero-img{max-width:100%;}
+.animal-avatar{width:28px;height:28px;object-fit:contain;vertical-align:middle;border-radius:50%;}
+
+.site-footer{text-align:center;position:relative;padding:20px;font-size:12px;color:var(--muted)}
+.site-footer a{color:var(--purple)}
+.cover-img{max-width:100%;height:auto}
+.poster-tag{white-space:normal;letter-spacing:0}
+.share-poster{display:block}
+.poster-img{width:100%;height:auto;max-height:300px;object-fit:contain;border-right:0;background:#f8f3fc}
+.poster-body{padding:18px}
+.poster-type{overflow-wrap:anywhere}
+.share-actions{flex-wrap:wrap}
+.result-hero .hero-img{max-width:100%}
+</style><body><main class="app" style="padding-top:32px"><h1>隐私与使用说明</h1><p>本测试是趣味行为偏好探索，不属于专业心理评估，不用于诊断、分班或评价他人。请勿给自己或他人贴固定标签。</p><h2>答题数据</h2><p>本网站不主动将答案、得分或测试结果上传到服务器，不要求姓名、手机号、学校等个人信息。答题进度保存在当前浏览器的 localStorage 中；点击重新测试可清除该存档，也可在浏览器设置中清除网站数据。浏览器禁用存储时可能无法续答。</p><h2>访问与分享</h2><p>静态托管服务商可能处理 IP、请求时间、浏览器信息等必要访问日志，按其隐私政策管理。本站未接入第三方统计、广告或追踪脚本。选择系统分享后，内容会交给操作系统及你选定的 App，适用其隐私政策。系统分享不保证目标 App 接收或发布成功。保存图片和复制文案由你主动触发。</p><h2>生成内容说明</h2><p>插画由 AI 辅助生成。结果仅反映本次选择，不是固定人格标签。分数前两名差距不超过4分时展示混合型；多项并列时当前按 D、I、S、C 顺序选取前两项，不代表其他特质不存在。</p><p><a href="index.html">返回测试</a></p></main></body></html>
